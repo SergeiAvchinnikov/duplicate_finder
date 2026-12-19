@@ -1,110 +1,108 @@
-# Duplicate Finder (поиск дубликатов файлов)
+# Duplicate Finder
 
-English version: [README.en.md](README.en.md)
+A small Python desktop application with a graphical interface (Tkinter) for finding and removing duplicate files by hash.
 
-Небольшое desktop-приложение на Python с графическим интерфейсом (Tkinter) для поиска и удаления дубликатов файлов по хэшу.
+## Features
 
-## Возможности
+- Compares files by content using **SHA-256** (with a file-size pre-filter before hashing to speed up scanning).
+- Two operating modes:
+  - **Reference + scan**: select a reference directory and a directory to scan for copies of reference files.
+  - **Single directory**: find duplicates inside one folder.
+- Recursive directory traversal.
+- Results displayed as groups: original/reference file and its duplicates.
+- Visual comparison panel:
+  - name, path, size, SHA-256;
+  - thumbnail/preview for images (when the format is supported).
+- Deletion **only after manual confirmation**:
+  - delete selected duplicates;
+  - delete all found duplicates.
+- Quick button to open the selected file's folder.
+- Application logging to `duplicate_finder.log` (next to the script).
 
-- Сравнение файлов по содержимому с помощью **SHA-256** (перед хэшированием используется предварительная фильтрация по размеру).
-- Два режима работы:
-  - **Эталон + поиск**: выбрать эталонную директорию и директорию для поиска дубликатов эталонных файлов.
-  - **Одна директория**: найти дубликаты внутри одной папки.
-- Рекурсивный обход директорий.
-- Отображение результатов группами: оригинал/эталон и найденные дубликаты.
-- Панель визуального сравнения:
-  - имя, путь, размер, SHA-256;
-  - миниатюра/предпросмотр для изображений (если формат поддерживается).
-- Удаление **только после ручного подтверждения**:
-  - удалить выбранные дубликаты;
-  - удалить все найденные дубликаты.
-- Кнопка быстрого открытия папки выбранного файла.
-- Логирование работы программы в файл `duplicate_finder.log` (рядом со скриптом).
+## Requirements
 
-## Требования
+- Python 3.10+ (recommended; Tkinter must be installed)
+- Python standard library modules: `tkinter`, `hashlib`, `pathlib`, `threading`, `logging`, etc.
 
-- Python 3.10+ (рекомендуется; должен быть установлен Tkinter)
-- Стандартная библиотека Python: `tkinter`, `hashlib`, `pathlib`, `threading`, `logging` и др.
-
-Опционально (для более удобного предпросмотра изображений):
+Optional (for better image previews):
 
 ```bash
 pip install pillow
 ```
 
-Без Pillow программа тоже работает: для некоторых форматов изображений будет показан текстовый placeholder вместо миниатюры.
+The app also works without Pillow: for some image formats, a text placeholder will be shown instead of a thumbnail.
 
-## Запуск
+## Run
 
-1. Склонируйте репозиторий или скачайте файлы проекта.
-2. Перейдите в папку проекта.
-3. Запустите приложение:
+1. Clone the repository or download the project files.
+2. Go to the project folder.
+3. Start the application:
 
 ```bash
 python duplicate_finder.py
 ```
 
-На Windows также может работать:
+On Windows, this may also work:
 
 ```bash
 py duplicate_finder.py
 ```
 
-## Как пользоваться
+## How to use
 
-1. Выберите режим:
-   - **Сравнить с эталонной директорией** — укажите папку-эталон и папку, где нужно искать копии.
-   - **Искать дубликаты внутри одной директории** — укажите одну папку.
-2. Нажмите **«Найти дубликаты»**.
-3. Дождитесь завершения сканирования.
-4. Выберите группу/файл в списке слева:
-   - слева в панели сравнения отображается оригинал/эталон;
-   - справа — выбранный файл (например, дубликат).
-5. Для удаления выберите строки с типом **«Дубликат»** и нажмите:
-   - **«Удалить выбранные дубликаты...»** — удалить только выбранные;
-   - **«Удалить все найденные дубликаты...»** — удалить все дубликаты из результатов.
-6. Подтвердите удаление в диалоговом окне.
+1. Choose a mode:
+   - **Compare with a reference directory** — select a reference folder and a folder to search for copies.
+   - **Find duplicates inside one directory** — select a single folder.
+2. Click **"Find duplicates"**.
+3. Wait for the scan to complete.
+4. Select a group/file in the list on the left:
+   - the left side of the comparison panel shows the original/reference;
+   - the right side shows the selected file (for example, a duplicate).
+5. To delete files, select rows with type **"Duplicate"** and click:
+   - **"Delete selected duplicates..."** — delete only selected files;
+   - **"Delete all found duplicates..."** — delete all duplicates from the results.
+6. Confirm deletion in the dialog window.
 
-## Важные замечания
+## Important notes
 
-- Программа удаляет файлы только после подтверждения пользователя.
-- В режиме «Эталон + поиск» файлы из эталонной директории не удаляются.
-- В режиме «Одна директория» в каждой группе один файл считается оригиналом (оставляется), остальные помечаются как дубликаты.
-- Сравнение выполняется по хэшу содержимого (SHA-256), а не по имени файла.
-- Символические ссылки при обходе пропускаются.
+- The program deletes files only after user confirmation.
+- In **Reference + scan** mode, files in the reference directory are not deleted.
+- In **Single directory** mode, one file in each group is treated as the original (kept), and the rest are marked as duplicates.
+- Comparison is based on content hash (SHA-256), not file name.
+- Symbolic links are skipped during traversal.
 
-## Логирование
+## Logging
 
-Во время работы создаётся файл `duplicate_finder.log` в той же папке, где находится `duplicate_finder.py`.
+During operation, the app creates `duplicate_finder.log` in the same folder as `duplicate_finder.py`.
 
-В лог записываются:
-- запуск приложения;
-- параметры сканирования (режим и пути);
-- ход/результаты сканирования;
-- отмена сканирования;
-- ошибки;
-- действия по удалению файлов (запрос, подтверждение/отмена, результат).
+The log includes:
+- application startup;
+- scan parameters (mode and paths);
+- scan progress/results;
+- scan cancellation;
+- errors;
+- deletion actions (request, user confirmation/cancellation, result).
 
-Используется ротация логов:
-- до 2 МБ на файл;
-- до 3 резервных файлов (`duplicate_finder.log.1`, `.2`, `.3`).
+Log rotation is enabled:
+- up to 2 MB per log file;
+- up to 3 backup files (`duplicate_finder.log.1`, `.2`, `.3`).
 
-## Структура проекта
+## Project structure
 
 ```text
 .
-├── duplicate_finder.py   # Основное приложение (GUI + логика поиска)
-├── README.md             # Документация проекта (русский)
-├── README.en.md          # Документация проекта (английский)
-└── duplicate_finder.log  # Лог-файл (создаётся при запуске)
+├── duplicate_finder.py   # Main application (GUI + duplicate-finding logic)
+├── README.md             # Project documentation (Russian)
+├── README.en.md          # Project documentation (English)
+└── duplicate_finder.log  # Log file (created at runtime)
 ```
 
-## Ограничения
+## Limitations
 
-- Предпросмотр изображений зависит от поддержки форматов Tkinter/Pillow.
-- Для очень больших наборов файлов сканирование может занимать заметное время (хэширование содержимого).
-- Программа не перемещает файлы в корзину — удаление выполняется напрямую (после подтверждения).
+- Image preview support depends on Tkinter/Pillow format support.
+- Scanning large file sets may take noticeable time (content hashing).
+- The app does not move files to the Recycle Bin/Trash — deletion is permanent after confirmation.
 
-## Лицензия
+## License
 
-Лицензия не указана. Добавьте файл `LICENSE`, если планируете публиковать проект с конкретными условиями использования.
+unlicense
