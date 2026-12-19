@@ -51,16 +51,16 @@ py duplicate_finder.py
 ## How to use
 
 1. Choose a mode:
-   - **Compare with a reference directory** — select a reference folder and a folder to search for copies.
-   - **Find duplicates inside one directory** — select a single folder.
+   - **Compare with a reference directory** вЂ” select a reference folder and a folder to search for copies.
+   - **Find duplicates inside one directory** вЂ” select a single folder.
 2. Click **"Find duplicates"**.
 3. Wait for the scan to complete.
 4. Select a group/file in the list on the left:
    - the left side of the comparison panel shows the original/reference;
    - the right side shows the selected file (for example, a duplicate).
 5. To delete files, select rows with type **"Duplicate"** and click:
-   - **"Delete selected duplicates..."** — delete only selected files;
-   - **"Delete all found duplicates..."** — delete all duplicates from the results.
+   - **"Delete selected duplicates..."** вЂ” delete only selected files;
+   - **"Delete all found duplicates..."** вЂ” delete all duplicates from the results.
 6. Confirm deletion in the dialog window.
 
 ## Important notes
@@ -91,18 +91,18 @@ Log rotation is enabled:
 
 ```text
 .
-├── duplicate_finder.py   # Main application (GUI + duplicate-finding logic)
-├── README.md             # Project documentation (Russian)
-├── README.en.md          # Project documentation (English)
-└── duplicate_finder.log  # Log file (created at runtime)
+в”њв”Ђв”Ђ duplicate_finder.py   # Main application (GUI + duplicate-finding logic)
+в”њв”Ђв”Ђ README.md             # Project documentation (Russian)
+в”њв”Ђв”Ђ README.en.md          # Project documentation (English)
+в””в”Ђв”Ђ duplicate_finder.log  # Log file (created at runtime)
 ```
 
 ## Limitations
 
 - Image preview support depends on Tkinter/Pillow format support.
 - Scanning large file sets may take noticeable time (content hashing).
-- The app does not move files to the Recycle Bin/Trash — deletion is permanent after confirmation.
+- The app does not move files to the Recycle Bin/Trash вЂ” deletion is permanent after confirmation.
 
 ## License
 
-unlicense
+This project is released into the public domain under [The Unlicense](LICENSE).
